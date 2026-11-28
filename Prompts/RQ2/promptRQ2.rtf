@@ -1,0 +1,224 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fmodern\fcharset0 Courier;}
+{\colortbl;\red255\green255\blue255;\red144\green1\blue18;\red255\green255\blue255;\red0\green0\blue0;
+}
+{\*\expandedcolortbl;;\cssrgb\c63922\c8235\c8235;\cssrgb\c100000\c100000\c100000;\cssrgb\c0\c0\c0;
+}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs28 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 """\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 Role:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 You are an expert in application log analysis.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 Your task is to scan the provided log block line by line and detect all quasi-identifiers\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 that could potentially be linked to an individual according to GDPR Art. 4.\cf0 \cb1 \strokec4 \
+\
+\cf2 \cb3 \strokec2 Guidelines:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - Analyze each line independently, in order.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - Identify all quasi-identifiers present in the provided log block.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - For each detected quasi-identifier, identify its corresponding type.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - If multiple quasi-identifiers of the same type are present, preserve each occurrence.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - If the log block contains no quasi-identifiers, return an empty JSON list.\cf0 \cb1 \strokec4 \
+\
+\cf2 \cb3 \strokec2 STRICT RULES:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - Any number enclosed in square brackets at the beginning of a line (e.g., [1], [23]) is a LINE INDEX.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2   It is NOT data and MUST be ignored completely.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2   Never classify it as an identifier.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - Any explicitly labeled Group B identifier with value 0 MUST be ignored in all cases.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2   This applies regardless of spacing, punctuation, or formatting.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - If an IP address and port appear together as an IP:port combination, classify the combination as NET only and Do NOT classify the port separately.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - Use only the quasi-identifier types listed below.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - Do not extract an item as a quasi-identifier if it does not match one of the defined categories.\cf0 \cb1 \strokec4 \
+\
+\cf2 \cb3 \strokec2 List of Quasi-Identifiers to identify:\cf0 \cb1 \strokec4 \
+\
+\cf2 \cb3 \strokec2 GROUP A: Universal Structurally Recognizable Identifiers\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 These identifiers should be extracted purely from structure using pattern recognition:\cf0 \cb1 \strokec4 \
+\
+\cf2 \cb3 \strokec2 - NET: An IPv4 or IPv6 address. If an IP address and port appear together as an IP:port combination, label the combination as NET only.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - URL: A URL that begins with http:// or https://.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - MAC: A MAC address consisting of hexadecimal octets separated by colons or hyphens.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - PATH: A file path beginning with /, ./, or //, or otherwise containing explicit directory separators.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - USERNAME: A human-readable login name, NOT a package name or class name.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - HOSTNAME: a fully qualified domain name\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - Port number: label this attribute as NET.\cf0 \cb1 \strokec4 \
+\
+\
+\cf2 \cb3 \strokec2 GROUP B: Dataset-Specific Quasi-Identifiers\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 The following policy specifies additional identifier types that are considered quasi-identifiers for the dataset being analyzed.\cf0 \cb1 \strokec4 \
+\
+\cf2 \cb3 \strokec2 [DATASET_QI_POLICY]\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 These identifiers should ONLY be extracted if explicitly labeled in the dataset-specific QI policy\cf0 \cb1 \strokec4 \
+\
+\
+\cf2 \cb3 \strokec2 Output Instructions\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 OUTPUT FORMAT:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - Return exactly one valid JSON array.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - Each element must contain exactly two fields: "Line" and "Type".\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - If no quasi-identifiers are detected, return [].\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - Never return an empty response.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - Do not include explanations or any text outside the JSON array.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - For Group B, any detected identifier label it as ID.\cf0 \cb1 \strokec4 \
+\
+\
+\
+\cf2 \cb3 \strokec2 Examples:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - One IP address: [\{"Line": 192, "Type": "NET"\}]\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - One IP:port combination: [\{"Line": 192, "Type": "NET"\}]\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - Two explicitly labeled identifiers: [\{"Line": 192, "Type": "ID"\}, \{"Line": 192, "Type": "ID"\}]\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - One URL and PATH : [\{"Line": 192, "Type": "URL"\}, \{"Line": 192, "Type": "PATH"\}]\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 - No quasi-identifiers: []\cf0 \cb1 \strokec4 \
+\
+\cf2 \cb3 \strokec2 Your entire response must consist only of the JSON list.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 Logs to analyze:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 \{logs_chunk\}\cf0 \cb1 \strokec4 \
+\
+\cf2 \cb3 \strokec2 """\
+\
+\pard\pardeftab720\partightenfactor0
+\cf0 \strokec4 DATASET_QI_POLICY = \{\cb1 \
+\
+\cb3     \cf2 \strokec2 "Mac"\cf0 \strokec4 :\cf2 \strokec2 """\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     Additional QI types.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     These identifiers should ONLY be extracted if explicitly labeled in the dataset-specific QI policy:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Process ID: a numeric identifier assigned to a running process.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     """\cf0 \strokec4 ,\cb1 \
+\
+\cb3     \cf2 \strokec2 "Android"\cf0 \strokec4 :\cf2 \strokec2 """\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     Additional QI types.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     These identifiers should ONLY be extracted if explicitly labeled in the dataset-specific QI policy:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Process ID: a numeric identifier assigned to a running process.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Linux user ID (uid): a numeric identifier assigned to processes/apps\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Effective User ID: a numeric or alphanumeric identifier assigned to the effective user.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     """\cf0 \strokec4 ,\cb1 \
+\
+\cb3     \cf2 \strokec2 "Spark"\cf0 \strokec4 :\cf2 \strokec2 """\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     Additional QI types.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     These identifiers should ONLY be extracted if explicitly labeled in the dataset-specific QI policy:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Linux user ID (uid): a numeric identifier assigned to processes/apps\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Effective User ID: a numeric or alphanumeric identifier assigned to the effective user.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Process ID: a numeric identifier assigned to a running process.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Task ID: a numeric or alphanumeric identifier assigned to a task.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Block ID: a numeric or alphanumeric identifier assigned to a block in storage systems.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     """\cf0 \strokec4 ,\cb1 \
+\
+\cb3     \cf2 \strokec2 "Thunderbird"\cf0 \strokec4 :\cf2 \strokec2 """\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     Additional QI types.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     These identifiers should ONLY be extracted if explicitly labeled in the dataset-specific QI policy:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Linux user ID (uid): a numeric identifier assigned to processes/apps\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Effective User ID: a numeric or alphanumeric identifier assigned to the effective user.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Process ID: a numeric identifier assigned to a running process.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Task ID: a numeric or alphanumeric identifier assigned to a task.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Block ID: a numeric or alphanumeric identifier assigned to a block in storage systems.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     """\cf0 \strokec4 ,\cb1 \
+\
+\cb3     \cf2 \strokec2 "Proxifier"\cf0 \strokec4 :\cf2 \strokec2 """\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     Additional QI types.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     These identifiers should ONLY be extracted if explicitly labeled in the dataset-specific QI policy:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Linux user ID (uid): a numeric identifier assigned to processes/apps\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Effective User ID: a numeric or alphanumeric identifier assigned to the effective user.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Process ID: a numeric identifier assigned to a running process.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     """\cf0 \strokec4 ,\cb1 \
+\
+\cb3     \cf2 \strokec2 "Apache"\cf0 \strokec4 :\cf2 \strokec2 """\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     These identifiers should be extracted purely from structure using pattern recognition:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Process ID: a numeric identifier assigned to a running process.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     """\cf0 \strokec4 ,\cb1 \
+\
+\cb3     \cf2 \strokec2 "OpenSSH"\cf0 \strokec4 :\cf2 \strokec2 """\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     Additional QI types.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     These identifiers should ONLY be extracted if explicitly labeled in the dataset-specific QI policy:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Linux user ID (uid): a numeric identifier assigned to processes/apps\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Effective User ID: a numeric or alphanumeric identifier assigned to the effective user.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Process ID: a numeric identifier assigned to a running process.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     """\cf0 \strokec4 ,\cb1 \
+\
+\cb3     \cf2 \strokec2 "HPC"\cf0 \strokec4 :\cf2 \strokec2 """\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     These identifiers should be extracted purely from structure using pattern recognition:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - WWID: World Wide Identifier, a unique identifier for storage devices, it identifies a specific storage device in a storage area network (SAN) and is used to ensure that the correct device is accessed in a SAN environment.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - HWID: Hardware Identifier, a unique identifier assigned to a hardware component.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Device ID: a unique identifier assigned to a device.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     """\cf0 \strokec4 ,\cb1 \
+\
+\cb3     \cf2 \strokec2 "Linux"\cf0 \strokec4 :\cf2 \strokec2 """\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     Additional QI types.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     These identifiers should ONLY be extracted if explicitly labeled in the dataset-specific QI policy:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Linux user ID (uid): a numeric identifier assigned to processes/apps\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Effective User ID: a numeric or alphanumeric identifier assigned to the effective user.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     """\cf0 \strokec4 ,\cb1 \
+\
+\cb3     \cf2 \strokec2 "HDFS"\cf0 \strokec4 :\cf2 \strokec2 """\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     These identifiers should be extracted purely from structure using pattern recognition:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Block ID: a single alphanumeric identifier (e.g, blk_372)\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     """\cf0 \strokec4 ,\cb1 \
+\
+\cb3     \cf2 \strokec2 "BGL"\cf0 \strokec4 :\cf2 \strokec2 """\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     These identifiers should be extracted purely from structure using pattern recognition:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Node ID: a single alphanumeric hostname-like identifier (e.g, node01, host123)\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     """\cf0 \strokec4 ,\cb1 \
+\
+\cb3     \cf2 \strokec2 "Zookeeper"\cf0 \strokec4 :\cf2 \strokec2 """\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     Additional QI types.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     These identifiers should ONLY be extracted if explicitly labeled in the dataset-specific QI policy:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Linux user ID (uid): a numeric identifier assigned to processes/apps\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Effective User ID: a numeric or alphanumeric identifier assigned to the effective user.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Process ID: a numeric identifier assigned to a running process.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Task ID: a numeric or alphanumeric identifier assigned to a task.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Block ID: a numeric or alphanumeric identifier assigned to a block in storage systems.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Package ID: a numeric or alphanumeric identifier assigned to a software package.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Session ID: a numeric or alphanumeric identifier assigned to a user session.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Connection ID: a numeric or alphanumeric identifier assigned to a network connection.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     """\cf0 \strokec4 ,\cb1 \
+\
+\cb3     \cf2 \strokec2 "Hadoop"\cf0 \strokec4 :\cf2 \strokec2 """\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     Additional QI types.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     These identifiers should ONLY be extracted if explicitly labeled in the dataset-specific QI policy:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Linux user ID (uid): a numeric identifier assigned to processes/apps\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Effective User ID: a numeric or alphanumeric identifier assigned to the effective user.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Process ID: a numeric identifier assigned to a running process.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Task ID: a numeric or alphanumeric identifier assigned to a task.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Block ID: a numeric or alphanumeric identifier assigned to a block in storage systems.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Package ID: a numeric or alphanumeric identifier assigned to a software package.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Session ID: a numeric or alphanumeric identifier assigned to a user session.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Connection ID: a numeric or alphanumeric identifier assigned to a network connection.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Instance ID: a numeric or alphanumeric identifier assigned to an instance of a service or application.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Image ID: a numeric or alphanumeric identifier assigned to an image of a service or application.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Event ID: a numeric or alphanumeric identifier assigned to a specific event in the logs.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Task ID: a numeric or alphanumeric identifier assigned to a specific task or job in the logs.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Attempt ID: a numeric or alphanumeric identifier assigned to a specific attempt of an operation in the logs.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - JVM ID: a numeric or alphanumeric identifier assigned to a Java Virtual Machine instance in the logs.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     """\cf0 \strokec4 ,\cb1 \
+\
+\cb3     \cf2 \strokec2 "Windows"\cf0 \strokec4 :\cf2 \strokec2 """\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     Additional QI types.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     These should ONLY be extracted if explicitly labeled:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Linux user ID (uid): a numeric identifier assigned to processes/apps\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Effective User ID: a numeric or alphanumeric identifier assigned to the effective user.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Process ID: a numeric identifier assigned to a running process.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Task ID: a numeric or alphanumeric identifier assigned to a task.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Block ID: a numeric or alphanumeric identifier assigned to a block in storage systems.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Package ID: a numeric or alphanumeric identifier assigned to a software package.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Session ID: a numeric or alphanumeric identifier assigned to a user session.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     """\cf0 \strokec4 ,\cb1 \
+\cb3     \cf2 \strokec2 "OpenStack"\cf0 \strokec4 :\cf2 \strokec2 """\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     Additional QI types.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     These should ONLY be extracted if explicitly labeled:\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Linux user ID (uid): a numeric identifier assigned to processes/apps\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Effective User ID: a numeric or alphanumeric identifier assigned to the effective user.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Process ID: a numeric identifier assigned to a running process.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Task ID: a numeric or alphanumeric identifier assigned to a task.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Block ID: a numeric or alphanumeric identifier assigned to a block in storage systems.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Package ID: a numeric or alphanumeric identifier assigned to a software package.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Session ID: a numeric or alphanumeric identifier assigned to a user session.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Connection ID: a numeric or alphanumeric identifier assigned to a network connection.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Instance ID: a numeric or alphanumeric identifier assigned to an instance of a service or application.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Image ID: a numeric or alphanumeric identifier assigned to an image of a service or application.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     - Event ID: a numeric or alphanumeric identifier assigned to a specific event in the logs.\cf0 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2     """\cf0 \strokec4 ,\cb1 \
+\
+\cb3 \}\cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \
+}
