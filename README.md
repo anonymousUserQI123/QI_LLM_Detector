@@ -4,8 +4,8 @@ Anonymous replication package for an ICPC Emerging Results and Vision Track subm
 
 | Experiment | Notebook | Procedure |
 | --- | --- | --- |
-| RQ1 | `logbot.ipynb` | Run zero-shot and few-shot prompting and compare predictions with the annotated ground truth. |
-| RQ2 | `rq2_replication.ipynb` | Fine-tune Qwen2.5-1.5B and Ministral-8B-2512, then evaluate each model on seen and unseen log sources. |
+| RQ1 | `rq1.ipynb` | Run zero-shot and few-shot prompting and compare predictions with the annotated ground truth. |
+| RQ2 | `rq2.ipynb` | Fine-tune Qwen2.5-1.5B and Ministral-8B-2512, then evaluate each model on seen and unseen log sources. |
 
 ## Setup
 
