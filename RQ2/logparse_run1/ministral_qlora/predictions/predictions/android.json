@@ -1,0 +1,337 @@
+[
+  {
+    "Line": 324,
+    "log": "updateNotificationShade: total=1, active=1",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 18,
+    "log": "notifyUiVisibilityChanged:vis=0x40000500, SystemUiVisibility=0x40000500",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 94,
+    "log": "onTrackingStopped: true",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 241,
+    "log": "Destroying surface Surface(name=PopupWindow:317e46) called by com.android.server.wm.WindowStateAnimator.destroySurface:2060 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:913 com.android.server.wm.WindowState.removeLocked:1554 com.android.server.wm.WindowManagerService.removeWindowInnerLocked:2739 com.android.server.wm.WindowManagerService.removeWindowInnerLocked:2702 com.android.server.wm.WindowManagerService.removeWindowLocked:2691 com.android.server.wm.WindowManagerService.removeWindowLocked:2560 com.android.server.wm.WindowManagerService.removeWindow:2555",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 204,
+    "log": "setWiredDeviceConnectionState  type: 4  state: 0",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 374,
+    "log": "setSystemUiVisibility vis=80000508 mask=ffffffff oldVal=c0000700 newVal=80000508 diff=40000208 fullscreenStackVis=0 dockedStackVis=0, fullscreenStackBounds=Rect(0, 0 - 720, 1280), dockedStackBounds=Rect(0, 0 - 0, 0)",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 253,
+    "log": "userActivityNoUpdateLocked: eventTime=261880856, event=2, flags=0x0, uid=1000",
+    "raw_output": "[{\"Line\": 253, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 290,
+    "log": "new Process app=ProcessRecord{6eaaf00 0:com.tencent.mobileqq:qzone/u0a111}, name: com.tencent.mobileqq:qzone, euid: 0",
+    "raw_output": "[{\"Line\": 290, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 258,
+    "log": "userActivityNoUpdateLocked: eventTime=261885816, event=2, flags=0x0, uid=1000",
+    "raw_output": "[{\"Line\": 258, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 298,
+    "log": "interceptKeyBeforeQueueing: key 3 , result : 1",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 76,
+    "log": "updateClipping isOverlap:true, getTopPadding=333.0, Translation=-479.0",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 367,
+    "log": "userActivityNoUpdateLocked: eventTime=261973289, event=2, flags=0x0, uid=1000",
+    "raw_output": "[{\"Line\": 367, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 114,
+    "log": "onNotificationVisibilityChanged called",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 421,
+    "log": "release:lock=149977903, flg=0x0, tag=\"AudioMix\", name=audioserver\", ws=null, uid=1041, pid=0",
+    "raw_output": "[{\"Line\": 421, \"Type\": \"ID\"}, {\"Line\": 421, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 289,
+    "log": "cleanUpApplicationRecordLocked, reset pid: 12236, euid: 0",
+    "raw_output": "[{\"Line\": 289, \"Type\": \"ID\"}, {\"Line\": 289, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 109,
+    "log": "updateClipping isOverlap:false, getTopPadding=333.0, Translation=-1.0",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 155,
+    "log": "state.clipTopAmount:79, i:0",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 339,
+    "log": "release:lock=189667585, flg=0x0, tag=\"*launch*\", name=android\", ws=WorkSource{10020}, uid=1000, pid=1702",
+    "raw_output": "[{\"Line\": 339, \"Type\": \"ID\"}, {\"Line\": 339, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 399,
+    "log": "acquire lock=191063310, flags=0x1, tag=\"AudioMix\", name=audioserver, ws=null, uid=1041, pid=0",
+    "raw_output": "[{\"Line\": 399, \"Type\": \"ID\"}, {\"Line\": 399, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 219,
+    "log": "getLastAudibleStreamVolume  treamType: 6",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 341,
+    "log": "overlapAmount:164.0, previousNotificationEnd:0.0, newYTranslation:-164.0, location:4, i:0, getTopPadding:333.0, getLocationOnScreen():-497",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 170,
+    "log": "Skipping, withExcluded: false, tr.intent:Intent { act=com.android.contacts.action.CHOOSE_SUB dat=tel:xxxxxxxxxxx flg=0x10808000 cmp=com.android.contacts/.ChooseSubActivity (has extras) }",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 391,
+    "log": "userActivityNoUpdateLocked: eventTime=261981426, event=2, flags=0x0, uid=1000",
+    "raw_output": "[{\"Line\": 391, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 323,
+    "log": "mHeadsUpExistenceChangedRunnable",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 75,
+    "log": "state.clipTopAmount:130, i:0",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 222,
+    "log": "cleanUpApplicationRecord -- 12025",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 405,
+    "log": "userActivityNoUpdateLocked: eventTime=261985554, event=2, flags=0x0, uid=1000",
+    "raw_output": "[{\"Line\": 405, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 413,
+    "log": "onReceive, action:android.intent.action.BATTERY_CHANGED",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 356,
+    "log": "setSystemUiVisibility vis=40000000 mask=ffffffff oldVal=40000600 newVal=40000000 diff=600 fullscreenStackVis=0 dockedStackVis=0, fullscreenStackBounds=Rect(0, 0 - 720, 1280), dockedStackBounds=Rect(0, 0 - 0, 0)",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 425,
+    "log": "userActivityNoUpdateLocked: eventTime=261988728, event=2, flags=0x0, uid=1000",
+    "raw_output": "[{\"Line\": 425, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 225,
+    "log": "stopWifiDisplayScanLocked record.mWifiDisplayScanRequested=false",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 268,
+    "log": "cleanUpApplicationRecordLocked, reset pid: 23484, euid: 0",
+    "raw_output": "[{\"Line\": 268, \"Type\": \"ID\"}, {\"Line\": 268, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 72,
+    "log": "onTrackingStarted",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 414,
+    "log": "ACTION_BATTERY_CHANGED pluggedType: 0",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 332,
+    "log": "acquire lock=189667585, flags=0x1, tag=\"*launch*\", name=android, ws=WorkSource{10020}, uid=1000, pid=1702",
+    "raw_output": "[{\"Line\": 332, \"Type\": \"ID\"}, {\"Line\": 332, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 57,
+    "log": "java.lang.ClassCastException: android.os.BinderProxy cannot be cast to com.android.server.am.ActivityRecord$Token",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 133,
+    "log": "cancelNotification,index:0",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 239,
+    "log": "userActivityNoUpdateLocked: eventTime=261868506, event=2, flags=0x0, uid=1000",
+    "raw_output": "[{\"Line\": 239, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 259,
+    "log": "userActivityNoUpdateLocked: eventTime=261886520, event=2, flags=0x0, uid=1000",
+    "raw_output": "[{\"Line\": 259, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 355,
+    "log": "ACTIVITY check resid: com.example.android.notepad, size=1",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 387,
+    "log": "userActivityNoUpdateLocked: eventTime=261978352, event=2, flags=0x0, uid=1000",
+    "raw_output": "[{\"Line\": 387, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 67,
+    "log": "updateClipping isOverlap:true, getTopPadding=333.0, Translation=-529.0",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 433,
+    "log": "Marking notification as seen 0|com.tencent.mm|4097|null|10112",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 336,
+    "log": "notifyUiVisibilityChanged:vis=0x80000608, SystemUiVisibility=0x80000608",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 337,
+    "log": "getRecentTasks: topActivity=ComponentInfo{com.example.android.notepad/com.example.android.notepad.NoteEditor}",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 392,
+    "log": "userActivityNoUpdateLocked: eventTime=261982379, event=2, flags=0x0, uid=1000",
+    "raw_output": "[{\"Line\": 392, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 230,
+    "log": "release:lock=219829192, flg=0x0, tag=\"AudioMix\", name=audioserver\", ws=null, uid=1041, pid=0",
+    "raw_output": "[{\"Line\": 230, \"Type\": \"ID\"}, {\"Line\": 230, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 35,
+    "log": "getNeighboringCellInfo calling app is com.amap.android.ams",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 148,
+    "log": "removeNotification:0|com.tencent.mobileqq|121|null|10111",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 139,
+    "log": "flingToHeight: vel=0.0, expand=false, target=0.0, collapseSpeedUpFactor=1.0, expandBecauseOfFalsing=false",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 441,
+    "log": "makeExpandedInvisible: mExpandedVisible=false",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 216,
+    "log": "getLastAudibleStreamVolume  treamType: 3",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 64,
+    "log": "updateLightsLocked,turn off notificationLight",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 417,
+    "log": "battery changed pluggedType: 0",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 320,
+    "log": "getRingerMode...",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 260,
+    "log": "userActivityNoUpdateLocked: eventTime=261887070, event=2, flags=0x0, uid=1000",
+    "raw_output": "[{\"Line\": 260, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 404,
+    "log": "getStreamVolume  treamType: 5",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 365,
+    "log": "getTasks: caller 10020 does not hold REAL_GET_TASKS; limiting output",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 305,
+    "log": "Taking screenshot from Surface with crop:[Rect(0, 48 - 720, 1208)], width:[432], height:[696], minLayer:[21000], maxLayer:[21080], inRotation:[false], rot:[0]",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 165,
+    "log": "removeNotificationChildren",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 362,
+    "log": "userActivityNoUpdateLocked: eventTime=261972262, event=0, flags=0x0, uid=1000",
+    "raw_output": "[{\"Line\": 362, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 438,
+    "log": "START u0 {flg=0x24000000 cmp=com.tencent.mm/.ui.LauncherUI (has extras)} from uid 10112 on display 0",
+    "raw_output": "[{\"Line\": 438, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 266,
+    "log": "cleanUpApplicationRecord -- 23484",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 434,
+    "log": "sending alarm Alarm{2741459 type 3 when 509267844 PendingIntent{f75f81e: PendingIntentRecord{e204f60 com.android.phone broadcastIntent}}},repeatInterval = 0,listenerTag =null",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 247,
+    "log": "acquire lock=60373518, flags=0x1, tag=\"RILJ_ACK_WL\", name=com.android.phone, ws=null, uid=1001, pid=2626",
+    "raw_output": "[{\"Line\": 247, \"Type\": \"ID\"}, {\"Line\": 247, \"Type\": \"ID\"}]"
+  },
+  {
+    "Line": 202,
+    "log": "setWiredDeviceConnectionState  type: -2147483632  state: 0",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 144,
+    "log": "updateClipping isOverlap:false, getTopPadding=333.0, Translation=-102.0",
+    "raw_output": "[]"
+  }
+]

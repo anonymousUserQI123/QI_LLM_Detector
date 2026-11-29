@@ -1,0 +1,232 @@
+[
+  {
+    "Line": 105,
+    "log": "IRQ9 used by override.",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 326,
+    "log": "removing time",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 335,
+    "log": "jA9JBWEr014256: to=root, ctladdr=root (0/0), delay=00:00:02, xdelay=00:00:00, mailer=relay, pri=1623894, relay=[127.0.0.1] [127.0.0.1], dsn=4.0.0, stat=Deferred: Connection refused by [127.0.0.1]",
+    "raw_output": "[{\"Line\": 335, \"Type\": \"USERNAME\"}, {\"Line\": 335, \"Type\": \"USERNAME\"}, {\"Line\": 335, \"Type\": \"NET\"}]"
+  },
+  {
+    "Line": 108,
+    "log": "LAPIC (acpi_id[0x02] lapic_id[0x06] enabled)",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 272,
+    "log": "Warning: we failed to resolve data source name cn142 cn143 cn144 cn145 cn146 cn147 cn148 cn149 cn150 cn151 cn152 cn153 cn154 cn155 cn156 cn157 cn158 cn159 cn160 cn161 cn162 cn163 cn164 cn165 cn166 cn167 cn168 cn169 cn170 cn171 cn172 cn173 cn174 cn175 cn176 cn177 cn178 cn179 cn180 cn181 cn182 cn183 cn184 cn185 cn186 cn187 cn188 cn189 cn190 cn191 cn192 cn193 cn194 cn195 cn196 cn197 cn198 cn199 cn200 cn201 cn202 cn203 cn204 cn205 cn206 cn207 cn208 cn209 cn210 cn211 cn212 cn213 cn214 cn215 cn216 cn217 cn218 cn219 cn220 cn221 cn222 cn223 cn224 cn225 cn226 cn227 cn228 cn229 cn230 cn231 cn232 cn233 cn234 cn235 cn236 cn237 cn238 cn239 cn240 cn241 cn242 cn243 cn244 cn245 cn246 cn247 cn248 cn249 cn250 cn251 cn252 cn253 cn254 cn255 cn256",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 18,
+    "log": "data_thread() got not answer from any [Thunderbird_D5] datasource",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 56,
+    "log": "DHCPOFFER on 10.100.4.251 to 00:11:43:e3:ba:c3 via eth1",
+    "raw_output": "[{\"Line\": 56, \"Type\": \"NET\"}, {\"Line\": 56, \"Type\": \"MAC\"}]"
+  },
+  {
+    "Line": 115,
+    "log": "Local APIC address 0xfee00000",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 100,
+    "log": "IOAPIC (id[0x08] address[0xfec00000] gsi_base[0])",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 84,
+    "log": "(root) CMD (/projects/tbird/temps/get_temps d)",
+    "raw_output": "[{\"Line\": 84, \"Type\": \"USERNAME\"}, {\"Line\": 84, \"Type\": \"PATH\"}]"
+  },
+  {
+    "Line": 46,
+    "log": "unable to qualify my own domain name (cadmin1) -- using short name",
+    "raw_output": "[{\"Line\": 46, \"Type\": \"USERNAME\"}]"
+  },
+  {
+    "Line": 126,
+    "log": "PCI Interrupt Routing Table [\\_SB_.PCI0.PALO.DOBA._PRT]",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 192,
+    "log": "initialized",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 95,
+    "log": "FADT (v001 DELL PE BKC 0x00000001 MSFT 0x0100000a) @ 0x00000000000fd6b0",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 159,
+    "log": "Trace cache: 12K uops, L1 D cache: 16K",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 244,
+    "log": "connection from \"#28#\"",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 258,
+    "log": "Warning: we failed to resolve data source name bn142 bn143 bn144 bn145 bn146 bn147 bn148 bn149 bn150 bn151 bn152 bn153 bn154 bn155 bn156 bn157 bn158 bn159 bn160 bn161 bn162 bn163 bn164 bn165 bn166 bn167 bn168 bn169 bn170 bn171 bn172 bn173 bn174 bn175 bn176 bn177 bn178 bn179 bn180 bn181 bn182 bn183 bn184 bn185 bn186 bn187 bn188 bn189 bn190 bn191 bn192 bn193 bn194 bn195 bn196 bn197 bn198 bn199 bn200 bn201 bn202 bn203 bn204 bn205 bn206 bn207 bn208 bn209 bn210 bn211 bn212 bn213 bn214 bn215 bn216 bn217 bn218 bn219 bn220 bn221 bn222 bn223 bn224 bn225 bn226 bn227 bn228 bn229 bn230 bn231 bn232 bn233 bn234 bn235 bn236 bn237 bn238 bn239 bn240 bn241 bn242 bn243 bn244 bn245 bn246 bn247 bn248 bn249 bn250 bn251 bn252 bn253 bn254 bn255 bn256",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 137,
+    "log": "PCI interrupt 0000:00:02.0[A] -> GSI 16 (level, low) -> IRQ 169",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 190,
+    "log": "MegaRAID Model: LD 0 RAID1 139G Rev: 516A",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 9,
+    "log": "synchronized to 10.100.24.250, stratum 3",
+    "raw_output": "[{\"Line\": 9, \"Type\": \"NET\"}]"
+  },
+  {
+    "Line": 289,
+    "log": "Registered protocol family 10",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 222,
+    "log": "Starting ts_fixup: succeeded",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 340,
+    "log": "Device: /dev/sda, Temperature changed -2 Celsius to 26 Celsius since last report",
+    "raw_output": "[{\"Line\": 340, \"Type\": \"PATH\"}]"
+  },
+  {
+    "Line": 50,
+    "log": "jA9J1WSU011176: from=root, size=1593894, class=0, nrcpts=1, msgid=<200511091901.jA9J1WSU011176@badmin1>, relay=#7#@localhost",
+    "raw_output": "[{\"Line\": 50, \"Type\": \"USERNAME\"}, {\"Line\": 50, \"Type\": \"ID\"}, {\"Line\": 50, \"Type\": \"NET\"}]"
+  },
+  {
+    "Line": 316,
+    "log": "removing daytime",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 120,
+    "log": "PCI Interrupt Link [LNKC] (IRQs 3 4 5 6 7 10 11 12) *15",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 321,
+    "log": "removing kshell",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 292,
+    "log": "Server listening on :: port 22.",
+    "raw_output": "[{\"Line\": 292, \"Type\": \"NET\"}]"
+  },
+  {
+    "Line": 89,
+    "log": "My unqualified host name (badmin1) unknown; sleeping for retry",
+    "raw_output": "[{\"Line\": 89, \"Type\": \"USERNAME\"}]"
+  },
+  {
+    "Line": 16,
+    "log": "[ib_sm_sweep.c:1831]: ********************** NEW SWEEP ********************",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 12,
+    "log": "data_thread() got not answer from any [Thunderbird_A4] datasource",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 109,
+    "log": "LAPIC (acpi_id[0x03] lapic_id[0x01] enabled)",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 143,
+    "log": "PCI interrupt 0000:07:08.0[A] -> GSI 65 (level, low) -> IRQ 193",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 186,
+    "log": "Direct-Access ANSI SCSI revision: 02",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 223,
+    "log": "Version 1.0.6 Starting",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 83,
+    "log": "(root) CMD (/projects/tbird/temps/get_temps c)",
+    "raw_output": "[{\"Line\": 83, \"Type\": \"USERNAME\"}, {\"Line\": 83, \"Type\": \"PATH\"}]"
+  },
+  {
+    "Line": 261,
+    "log": "Warning: we failed to resolve data source name bn526 bn527 bn528 bn529 bn530 bn531 bn532 bn533 bn534 bn535 bn536 bn537 bn538 bn539 bn540 bn541 bn542 bn543 bn544 bn545 bn546 bn547 bn548 bn549 bn550 bn551 bn552 bn553 bn554 bn555 bn556 bn557 bn558 bn559 bn560 bn561 bn562 bn563 bn564 bn565 bn566 bn567 bn568 bn569 bn570 bn571 bn572 bn573 bn574 bn575 bn576 bn577 bn578 bn579 bn580 bn581 bn582 bn583 bn584 bn585 bn586 bn587 bn588 bn589 bn590 bn591 bn592 bn593 bn594 bn595 bn596 bn597 bn598 bn599 bn600 bn601 bn602 bn603 bn604 bn605 bn606 bn607 bn608 bn609 bn610 bn611 bn612 bn613 bn614 bn615 bn616 bn617 bn618 bn619 bn620 bn621 bn622 bn623 bn624 bn625 bn626 bn627 bn628 bn629 bn630 bn631 bn632 bn633 bn634 bn635 bn636 bn637 bn638 bn639 bn640",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 34,
+    "log": "data_thread() got not answer from any [Thunderbird_D7] datasource",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 249,
+    "log": "Warning: we failed to resolve data source name an14 an15 an16 an17 an18 an19 an20 an21 an22 an23 an24 an25 an26 an27 an28 an29 an30 an31 an32 an33 an34 an35 an36 an37 an38 an39 an40 an41 an42 an43 an44 an45 an46 an47 an48 an49 an50 an51 an52 an53 an54 an55 an56 an57 an58 an59 an60 an61 an62 an63 an64 an65 an66 an67 an68 an69 an70 an71 an72 an73 an74 an75 an76 an77 an78 an79 an80 an81 an82 an83 an84 an85 an86 an87 an88 an89 an90 an91 an92 an93 an94 an95 an96 an97 an98 an99 an100 an101 an102 an103 an104 an105 an106 an107 an108 an109 an110 an111 an112 an113 an114 an115 an116 an117 an118 an119 an120 an121 an122 an123 an124 an125 an126 an127 an128",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 317,
+    "log": "removing echo",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 24,
+    "log": "data_thread() got not answer from any [Thunderbird_B1] datasource",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 195,
+    "log": "4.1.0-ioctl (2003-12-10) initialised: #36#@#37#",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 216,
+    "log": "fw version:[516A] bios version:[H418]",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 179,
+    "log": "Compressed image found at block 0",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 145,
+    "log": "Power Button (FF) [PWRF]",
+    "raw_output": "[]"
+  },
+  {
+    "Line": 204,
+    "log": "RNG not detected",
+    "raw_output": "[]"
+  }
+]
